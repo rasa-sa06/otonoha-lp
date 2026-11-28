@@ -229,7 +229,7 @@ figure {
 .hero {
   position: relative;
   overflow: hidden;         /* はみ出した装飾の丸を切り取る */
-  padding: 56px 0 64px;      /* 上下の黄色い部分に音符を置くため、少し広めに */
+  padding: 52px 0 60px;      /* 上下の黄色い部分には音符を置くので、音符が収まる高さは残す */
   background: var(--yellow);
   text-align: center;
 }
@@ -304,14 +304,14 @@ figure {
 }
 
 /* 1〜6：ファーストビュー（スマホの位置。PCは下の @media で上書き）
-   1・2 は白いパネルの上の黄色い帯、5・6 は下の黄色い帯、
-   3・4 はバッジの左右（.hero__price-wrap が基準） */
+   1・3・2 は白いパネルの上の黄色い帯（左・中央・右）、
+   5・4・6 は下の黄色い帯（左・中央・右） */
 .dn-1 { --size: 30px; --rot: -10deg; --op: 0.7;  --delay: 0s;    top: 6px;     left: 7%; }
-.dn-2 { --size: 44px; --rot: 8deg;   --op: 0.6;  --delay: -0.5s; top: 4px;     right: 12%; }
-.dn-3 { --size: 56px; --rot: -6deg;  --op: 0.6;  --delay: -1s;   top: 12px;    left: -74px; }
-.dn-4 { --size: 36px; --rot: 12deg;  --op: 0.7;  --delay: -1.5s; top: -4px;    right: -64px; }
-.dn-5 { --size: 28px; --rot: 6deg;   --op: 0.75; --delay: -2s;   bottom: 20px; left: 9%; }
-.dn-6 { --size: 40px; --rot: -12deg; --op: 0.55; --delay: -2.5s; bottom: 16px; right: 10%; }
+.dn-2 { --size: 30px; --rot: 8deg;   --op: 0.6;  --delay: -0.5s; top: 6px;     right: 12%; }
+.dn-3 { --size: 40px; --rot: -6deg;  --op: 0.6;  --delay: -1s;   top: 6px;     left: calc(50% - 20px); }
+.dn-4 { --size: 28px; --rot: 12deg;  --op: 0.7;  --delay: -1.5s; bottom: 16px; left: calc(50% - 14px); }
+.dn-5 { --size: 36px; --rot: 6deg;   --op: 0.75; --delay: -2s;   bottom: 16px; left: 9%; }
+.dn-6 { --size: 36px; --rot: -12deg; --op: 0.55; --delay: -2.5s; bottom: 15px; right: 10%; }
 
 /* 7〜12：セクション見出しの中。見出しの文字の上の空いた場所に、左右交互に置く */
 .dn-7  { --size: 40px; --rot: 10deg;  --op: 0.7;  --delay: -3s;   top: -46px; right: -28px; }
@@ -362,12 +362,12 @@ figure {
 .hero__content {
   position: relative;
   margin-top: -20px;        /* グラデーションの上に少し重ねて、写真と文章を一続きに見せる */
-  padding: 0 16px 32px;
+  padding: 0 12px 24px;
 }
 
 .hero__label {
   display: inline-block;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   padding: 4px 16px;
   background: var(--mint-pale);
   border-radius: 999px;
@@ -391,7 +391,7 @@ figure {
 }
 
 .hero__catch {
-  margin: 24px 0;
+  margin: 16px 0;
   font-family: var(--font-round);
   font-size: 1.1rem;
   line-height: 1.9;
@@ -402,7 +402,7 @@ figure {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .hero__tags li {
@@ -414,11 +414,24 @@ figure {
   font-weight: bold;
 }
 
-/* バッジと左右の音符をまとめる枠。音符はこの枠を基準に置く */
-.hero__price-wrap {
-  position: relative;
-  width: 150px;
-  margin: 0 auto 28px;
+/* バッジ（左・固定幅）と申込ボタン（右・残りの幅いっぱい）の横並び。
+   縦に積むより、ファーストビューの高さを抑えられる */
+.hero__cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 申込ボタン：残りの幅いっぱいに広げ、文字は1行に収める */
+.hero__btn {
+  flex: 1;
+  min-width: 0;             /* 中身の文字の長さに引っぱられて、はみ出さないように */
+  padding: 16px 8px;
+  white-space: nowrap;      /* 2行に折り返さない */
+  letter-spacing: 0;
+  /* 文字の大きさを画面幅に合わせて変える（画面幅の3.7%）。
+     ただし 12px より小さく、16px より大きくはしない */
+  font-size: clamp(12px, 3.7vw, 1rem);
 }
 
 /* 「体験500円」の丸いバッジ。-3度傾けて、貼ったステッカーのように */
@@ -427,12 +440,13 @@ figure {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 150px;
-  height: 150px;
+  flex-shrink: 0;           /* 横並びでも縮まないよう、幅を固定 */
+  width: 118px;
+  height: 118px;
   background: var(--white);
   border: 4px dashed var(--yellow-deep);
   border-radius: 50%;
-  line-height: 1.3;
+  line-height: 1.2;
   box-shadow: 0 4px 0 rgba(74, 66, 55, 0.12);  /* 紙が少し浮いて見える影 */
   transform: rotate(-3deg);
   /* ページを開いたときに1回だけ、軽く弾む。
@@ -447,7 +461,8 @@ figure {
 }
 
 .hero__price-label {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0;        /* 円の中に収まるよう、文字の間隔は詰める */
   font-weight: bold;
   color: var(--mint-deep);
 }
@@ -1172,6 +1187,33 @@ figure {
   transform: translateY(2px);
 }
 
+/* 画面幅 360px 以下：バッジを少し小さくして、横並びは保つ */
+@media (max-width: 360px) {
+  .hero__price {
+    width: 104px;
+    height: 104px;
+  }
+
+  .hero__price-label {
+    font-size: 0.68rem;
+  }
+
+  .hero__price-main .num {
+    font-size: 2.3rem;      /* 円の大きさに合わせて少しだけ小さく。それでも本文の2倍以上の大きさ */
+  }
+
+  .hero__price-time {
+    font-size: 0.7rem;
+  }
+}
+
+/* 画面幅 340px 以下：ボタンの文字が1行に収まるよう、ファーストビューの左右の余白を少し詰める */
+@media (max-width: 340px) {
+  .hero__inner {
+    padding: 0 12px;
+  }
+}
+
 /* ==========================================================
    PC・タブレット（画面幅 768px 以上）での上書き
    ========================================================== */
@@ -1196,7 +1238,13 @@ figure {
   }
 
   .hero {
-    padding: 72px 0 96px;
+    padding: 64px 0 84px;
+  }
+
+  /* PCでは横並びの幅を決めて中央に置く（ボタンが横に長くなりすぎないように） */
+  .hero__cta {
+    max-width: 400px;
+    margin: 0 auto;
   }
 
   /* ファーストビューの中だけ、写真を並べるため横幅を広げる */
@@ -1241,10 +1289,10 @@ figure {
   /* PCの音符は、写真にも文章にもかからない左上・中央上・左下へ */
   /* PCのファーストビューの音符。写真にも文章にもかからない位置へ */
   .dn-1 { top: 28px; left: 4%; }
-  .dn-2 { top: 18px; left: 49%; right: auto; }
-  .dn-3 { left: -96px; }
-  .dn-4 { right: -86px; }
-  .dn-5 { bottom: 44px; left: 5%; }
+  .dn-2 { top: 18px; right: 22%; }
+  .dn-3 { top: 18px; left: 49%; }
+  .dn-4 { bottom: 30px; left: 44%; }
+  .dn-5 { bottom: 28px; left: 5%; }
   .dn-6 { bottom: 30px; right: 30%; }
 
   .voice-list {

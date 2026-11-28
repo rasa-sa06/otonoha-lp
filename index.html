@@ -26,8 +26,10 @@
     <span class="dot dot--3"></span>
     <!-- 画像の音符。装飾なので alt は空。ファーストビューなので遅延読み込みにはしない -->
     <img class="deco-note dn-1" src="images/note-single-mint.png" width="498" height="669" alt="">
-    <img class="deco-note dn-2" src="images/note-orange.png" width="1101" height="1117" alt="">
-    <img class="deco-note dn-5" src="images/note-single-orange.png" width="498" height="669" alt="">
+    <img class="deco-note dn-2" src="images/note-single-orange.png" width="498" height="669" alt="">
+    <img class="deco-note dn-3" src="images/note-pink.png" width="498" height="505" alt="">
+    <img class="deco-note dn-4" src="images/note-single-mint.png" width="498" height="669" alt="">
+    <img class="deco-note dn-5" src="images/note-orange.png" width="1101" height="1117" alt="">
     <img class="deco-note dn-6" src="images/note-pink.png" width="498" height="505" alt="">
   </div>
 
@@ -50,18 +52,16 @@
           <li>手ぶら・ベビーカーOK</li>
         </ul>
 
-        <!-- バッジと、その左右の音符をまとめる枠。音符の位置をバッジ基準で決めるため -->
-        <div class="hero__price-wrap">
-          <img class="deco-note dn-3" src="images/note-pink.png" width="498" height="505" alt="">
-          <img class="deco-note dn-4" src="images/note-single-mint.png" width="498" height="669" alt="">
+        <!-- バッジ（左）と申込ボタン（右）を横並びにする枠。
+             縦に積むより、ファーストビューの高さを抑えられる -->
+        <div class="hero__cta">
           <div class="hero__price">
             <p class="hero__price-label">体験レッスン</p>
             <p class="hero__price-main"><span class="num">500</span>円</p>
             <p class="hero__price-time">45分</p>
           </div>
+          <a href="#apply" class="btn btn--primary hero__btn">体験レッスンを申し込む</a>
         </div>
-
-        <a href="#apply" class="btn btn--primary">体験レッスンを申し込む</a>
       </div>
 
       <!-- ファーストビューの写真。最初に目に入る画像なので遅延読み込みにはしない。
