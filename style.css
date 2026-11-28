@@ -864,11 +864,19 @@ figure {
   text-align: center;
 }
 
+/* 「元保育士」と「中1と小4の子どもの母」は横並び。
+   flex-wrap: wrap で、入りきらないときは折り返す */
 .teacher__profile {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;            /* 上下の間隔 6px、左右の間隔 20px */
   margin-bottom: 20px;
   font-size: 0.9rem;
+}
+
+/* 最後の項目（趣味）は文が長いので、1行まるごと使って下の段に置く */
+.teacher__profile li:last-child {
+  flex-basis: 100%;
 }
 
 .teacher__profile li {
