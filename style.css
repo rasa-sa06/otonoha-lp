@@ -304,22 +304,55 @@ figure {
 }
 
 /* 1〜6：ファーストビュー（スマホの位置。PCは下の @media で上書き）
-   1・3・2 は白いパネルの上の黄色い帯（左・中央・右）、
-   5・4・6 は下の黄色い帯（左・中央・右） */
-.dn-1 { --size: 30px; --rot: -10deg; --op: 0.7;  --delay: 0s;    top: 6px;     left: 7%; }
-.dn-2 { --size: 30px; --rot: 8deg;   --op: 0.6;  --delay: -0.5s; top: 6px;     right: 12%; }
-.dn-3 { --size: 40px; --rot: -6deg;  --op: 0.6;  --delay: -1s;   top: 6px;     left: calc(50% - 20px); }
-.dn-4 { --size: 28px; --rot: 12deg;  --op: 0.7;  --delay: -1.5s; bottom: 16px; left: calc(50% - 14px); }
-.dn-5 { --size: 36px; --rot: 6deg;   --op: 0.75; --delay: -2s;   bottom: 16px; left: 9%; }
-.dn-6 { --size: 36px; --rot: -12deg; --op: 0.55; --delay: -2.5s; bottom: 15px; right: 10%; }
+   1・3・2 は白いパネルの上の黄色い帯（左・中央・右）、5・6 は下の黄色い帯（左・右）。
+   揺れはじめ（--delay）は、ページの上から順に約0.33秒ずつずらす。
+   1往復が6秒なので、18個すべてが違うタイミングになる */
+.dn-1 { --size: 30px; --rot: -10deg; --op: 0.7;  --delay: 0s;     top: 6px;     left: 7%; }
+.dn-3 { --size: 40px; --rot: -6deg;  --op: 0.6;  --delay: -0.33s; top: 6px;     left: calc(50% - 20px); }
+.dn-2 { --size: 30px; --rot: 8deg;   --op: 0.6;  --delay: -0.67s; top: 6px;     right: 12%; }
+.dn-5 { --size: 36px; --rot: 6deg;   --op: 0.7;  --delay: -1s;    bottom: 16px; left: 9%; }
+.dn-6 { --size: 30px; --rot: -12deg; --op: 0.55; --delay: -1.33s; bottom: 15px; right: 10%; }
 
-/* 7〜12：セクション見出しの中。見出しの文字の上の空いた場所に、左右交互に置く */
-.dn-7  { --size: 40px; --rot: 10deg;  --op: 0.7;  --delay: -3s;   top: -46px; right: -28px; }
-.dn-8  { --size: 32px; --rot: -8deg;  --op: 0.6;  --delay: -3.5s; top: -50px; left: -28px; }
-.dn-9  { --size: 44px; --rot: -4deg;  --op: 0.55; --delay: -4s;   top: -50px; right: -30px; }
-.dn-10 { --size: 36px; --rot: 6deg;   --op: 0.65; --delay: -4.5s; top: -54px; left: -26px; }
-.dn-11 { --size: 34px; --rot: -11deg; --op: 0.7;  --delay: -5s;   top: -42px; right: -26px; }
-.dn-12 { --size: 30px; --rot: 4deg;   --op: 0.75; --delay: -5.5s; top: -48px; left: -24px; }
+/* 7〜19：ファーストビューより下。大きさは24〜44pxと少し小さめ */
+
+/* 見出しの横に置く共通の位置。
+   見出しは文字の幅ぴったり（width: fit-content）なので、その外側に 8px 離して置く。
+   上下は、見出しの文字（下の波線ぶん 22px を除く）の真ん中あたり */
+.side-r,
+.side-l {
+  top: calc(50% - 11px - var(--size) * 0.62);
+}
+.side-r { left: calc(100% + 8px); }
+.side-l { right: calc(100% + 8px); }
+
+/* 見出しが長くて横に置く場所が足りない狭い画面では、見出しの斜め上の角に置く */
+@media (max-width: 400px) {
+  .side-tight {
+    top: calc(var(--size) * -1.3 - 2px);
+  }
+  .side-tight.side-r { left: calc(100% - 14px); }
+  .side-tight.side-l { right: calc(100% - 14px); }
+}
+
+/* 「参加したママの声」のカードの右上の隅 */
+.card-corner {
+  top: 14px;
+  right: 16px;
+}
+
+.dn-7  { --size: 34px; --rot: 8deg;   --op: 0.65; --delay: -1.67s; }  /* 育つ力の見出し・右 */
+.dn-8  { --size: 28px; --rot: -10deg; --op: 0.6;  --delay: -2s; }     /* ママのうれしいことの見出し・左 */
+.dn-9  { --size: 26px; --rot: 10deg;  --op: 0.6;  --delay: -2.33s; }  /* 声のカード1 */
+.dn-10 { --size: 24px; --rot: -6deg;  --op: 0.7;  --delay: -2.67s; }  /* 声のカード2 */
+.dn-11 { --size: 28px; --rot: -12deg; --op: 0.55; --delay: -3s; }     /* 声のカード3 */
+.dn-12 { --size: 30px; --rot: 6deg;   --op: 0.6;  --delay: -3.33s; }  /* レッスンの様子の見出し・左 */
+.dn-13 { --size: 40px; --rot: -8deg;  --op: 0.5;  --delay: -3.67s; }  /* 年齢別のクラスの見出し・右 */
+.dn-14 { --size: 26px; --rot: 12deg;  --op: 0.65; --delay: -4s; }     /* 当日の流れの見出し・左 */
+.dn-15 { --size: 36px; --rot: -4deg;  --op: 0.55; --delay: -4.33s; }  /* 先生の紹介の見出し・右 */
+.dn-16 { --size: 28px; --rot: 9deg;   --op: 0.7;  --delay: -4.67s; }  /* よくあるご質問の見出し・左 */
+.dn-17 { --size: 30px; --rot: -11deg; --op: 0.6;  --delay: -5s; }     /* 申込の見出し・左 */
+.dn-18 { --size: 24px; --rot: 7deg;   --op: 0.7;  --delay: -5.33s; }  /* 申込の見出し・右 */
+.dn-19 { --size: 44px; --rot: -5deg;  --op: 0.5;  --delay: -5.67s; top: -24px; right: 10%; }  /* フッターの上端・右 */
 
 .hero__inner {
   position: relative;       /* 装飾より手前に表示する */
@@ -1291,7 +1324,6 @@ figure {
   .dn-1 { top: 28px; left: 4%; }
   .dn-2 { top: 18px; right: 22%; }
   .dn-3 { top: 18px; left: 49%; }
-  .dn-4 { bottom: 30px; left: 44%; }
   .dn-5 { bottom: 28px; left: 5%; }
   .dn-6 { bottom: 30px; right: 30%; }
 
