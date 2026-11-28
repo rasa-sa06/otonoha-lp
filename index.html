@@ -30,29 +30,43 @@
   </div>
 
   <div class="container hero__inner">
-    <p class="hero__label">岡崎市の親子リトミック教室</p>
-    <h1 class="hero__title">
-      <span class="hero__title-sub">親子リトミック教室</span>
-      おとのは
-    </h1>
-    <p class="hero__catch">
-      音に合わせて、親子でゆらゆら。<br>
-      はじめての習い事に、<br class="sp-only">リトミック体験を
-    </p>
+    <div class="hero__layout">
+      <div class="hero__content">
+        <p class="hero__label">岡崎市の親子リトミック教室</p>
+        <h1 class="hero__title">
+          <span class="hero__title-sub">親子リトミック教室</span>
+          おとのは
+        </h1>
+        <p class="hero__catch">
+          音に合わせて、親子でゆらゆら。<br>
+          はじめての習い事に、<br class="sp-only">リトミック体験を
+        </p>
 
-    <ul class="hero__tags">
-      <li>首すわり頃〜3歳</li>
-      <li>年齢別・少人数制</li>
-      <li>手ぶら・ベビーカーOK</li>
-    </ul>
+        <ul class="hero__tags">
+          <li>首すわり頃〜3歳</li>
+          <li>年齢別・少人数制</li>
+          <li>手ぶら・ベビーカーOK</li>
+        </ul>
 
-    <div class="hero__price">
-      <p class="hero__price-label">体験レッスン</p>
-      <p class="hero__price-main"><span class="num">500</span>円</p>
-      <p class="hero__price-time">45分</p>
+        <div class="hero__price">
+          <p class="hero__price-label">体験レッスン</p>
+          <p class="hero__price-main"><span class="num">500</span>円</p>
+          <p class="hero__price-time">45分</p>
+        </div>
+
+        <a href="#apply" class="btn btn--primary">体験レッスンを申し込む</a>
+      </div>
+
+      <!-- ファーストビューの写真。最初に目に入る画像なので遅延読み込みにはしない。
+           fetchpriority="high" は「この画像を優先して読み込んで」というブラウザへの合図。
+           width / height を書いておくと、読み込み前から場所が確保され、画面がガタつかない。
+           HTMLでは文章を先に書き、スマホで写真を上に出す並び替えはCSSで行う -->
+      <figure class="hero__photo">
+        <img src="images/hero.webp" width="498" height="385"
+             alt="ママが赤ちゃんを抱っこして、顔を見合わせて笑い合っている様子"
+             fetchpriority="high">
+      </figure>
     </div>
-
-    <a href="#apply" class="btn btn--primary">体験レッスンを申し込む</a>
   </div>
 </header>
 
@@ -192,7 +206,36 @@
 </section>
 
 <!-- ============================================================
-     6. 年齢別クラス
+     6. レッスンの様子
+     ============================================================ -->
+<section class="section bg-mint" id="lesson">
+  <div class="container">
+    <h2 class="section__title" data-reveal>レッスンの様子</h2>
+    <div class="lesson" data-reveal>
+      <!-- 画面に近づいてから読み込む（loading="lazy"）ので、最初の表示が軽くなる -->
+      <figure class="lesson__photo">
+        <img src="images/lesson-kids.webp" width="498" height="330"
+             alt="子ども2人が床に座り、口を大きく開けて楽しそうに笑っている様子"
+             loading="lazy">
+      </figure>
+      <div class="lesson__text">
+        <h3 class="lesson__catch">音が鳴ると、<br>自然に笑顔がこぼれます</h3>
+        <p>
+          ゆらゆら揺れたり、ぴたっと止まったり。
+          音に合わせて体を動かしているうちに、お部屋のあちこちから笑い声が聞こえてきます。
+        </p>
+        <p>
+          最初は緊張していた子も、回を重ねるうちに少しずつ自分から動きはじめます。
+          その変化をママと一緒に見守れるのも、親子レッスンならではです。
+        </p>
+        <p class="photo-note">※写真はイメージです</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7. 年齢別クラス
      ============================================================ -->
 <section class="section bg-yellow" id="classes">
   <div class="container">
@@ -201,6 +244,12 @@
       月齢に合った内容で、1クラス6組ほどの少人数制。<br>
       まわりを気にせず、その子のペースで参加できます。
     </p>
+    <figure class="class-photo" data-reveal>
+      <img src="images/toddler-heart.webp" width="498" height="331"
+           alt="小さな子どもが、ピンク色のハート形のおもちゃを手に持って見つめている様子"
+           loading="lazy">
+      <figcaption class="photo-note">※写真はイメージです</figcaption>
+    </figure>
     <div class="class-grid" data-reveal-group>
       <article class="class-card class-card--1">
         <p class="class-card__age">0〜1歳</p>
@@ -226,7 +275,7 @@
 </section>
 
 <!-- ============================================================
-     7. 体験レッスン当日の流れ
+     8. 体験レッスン当日の流れ
      ============================================================ -->
 <section class="section bg-mint" id="flow">
   <div class="container">
@@ -281,7 +330,7 @@
 </section>
 
 <!-- ============================================================
-     8. 先生の紹介
+     9. 先生の紹介
      ============================================================ -->
 <section class="section bg-white" id="teacher">
   <div class="container">
@@ -313,7 +362,7 @@
 </section>
 
 <!-- ============================================================
-     9. 料金と開催概要
+     10. 料金と開催概要
      ============================================================ -->
 <section class="section bg-yellow" id="price">
   <div class="container">
@@ -356,7 +405,7 @@
 </section>
 
 <!-- ============================================================
-     10. FAQ（<details> で開閉。JavaScriptは不要）
+     11. FAQ（<details> で開閉。JavaScriptは不要）
      ============================================================ -->
 <section class="section bg-mint" id="faq">
   <div class="container">
@@ -408,7 +457,7 @@
 </section>
 
 <!-- ============================================================
-     11. 申込セクション（ダミーフォーム。送信機能はありません）
+     12. 申込セクション（ダミーフォーム。送信機能はありません）
      ============================================================ -->
 <section class="section bg-yellow" id="apply">
   <div class="container">
@@ -461,7 +510,7 @@
 </main>
 
 <!-- ============================================================
-     12. フッター
+     13. フッター
      ============================================================ -->
 <footer class="footer">
   <div class="container">

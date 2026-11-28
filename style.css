@@ -75,6 +75,18 @@ a {
   color: inherit;
 }
 
+/* 画像が親の幅からはみ出さないようにする基本設定。
+   display: block は、画像の下にできる謎のすき間（文字の行の余白）を消すため */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
 /* 中身の幅をそろえるための箱。PCでは最大幅で中央寄せになる */
 .container {
   width: 100%;
@@ -215,7 +227,7 @@ a {
 .hero {
   position: relative;
   overflow: hidden;         /* はみ出した装飾の丸を切り取る */
-  padding: 56px 0 72px;
+  padding: 48px 0 64px;      /* 上下の黄色い部分に音符を置くため、少し広めに */
   background: var(--yellow);
   text-align: center;
 }
@@ -282,9 +294,9 @@ a {
 }
 
 /* ファーストビューの3個。文字にかからない位置に置く */
-.float-note--1 { --rot: -12deg; top: 20px; left: 6%; }
-.float-note--2 { --rot: 10deg; top: 300px; right: 5%; font-size: 2.4rem; animation-delay: -1s; }
-.float-note--3 { bottom: 24px; left: 8%; font-size: 1.6rem; color: var(--white); opacity: 0.8; animation-delay: -2s; }
+.float-note--1 { --rot: -12deg; top: 8px; left: 8%; }
+.float-note--2 { --rot: 10deg; top: 6px; right: 14%; font-size: 2.1rem; animation-delay: -1s; }
+.float-note--3 { bottom: 16px; left: 10%; font-size: 1.6rem; color: var(--white); opacity: 0.8; animation-delay: -2s; }
 
 /* 見出し横の2個。見出しは中央寄せなので、中央から右にずらした位置に置く */
 .float-note--power { --rot: 8deg;  top: 60px; left: calc(50% + 118px); font-size: 1.6rem; }
@@ -294,11 +306,51 @@ a {
   position: relative;       /* 装飾より手前に表示する */
 }
 
+/* スマホ：写真と文章をまとめた白い角丸パネル。写真が上、文章が下 */
+.hero__layout {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius-l);
+  overflow: hidden;         /* 写真の角もパネルの角丸に合わせて切り取る */
+}
+
+.hero__photo {
+  position: relative;
+  order: -1;                /* HTMLでは後ろに書いた写真を、見た目では先頭に出す */
+}
+
+.hero__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;        /* 枠に合わせて、写真をゆがめずに切り抜く */
+  object-position: center 30%;
+}
+
+/* 写真の下部に重ねる、透明→白のグラデーション。
+   写真と下の文章エリア（白）の境目をなじませる */
+.hero__photo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--white));
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  margin-top: -20px;        /* グラデーションの上に少し重ねて、写真と文章を一続きに見せる */
+  padding: 0 16px 32px;
+}
+
 .hero__label {
   display: inline-block;
   margin-bottom: 16px;
   padding: 4px 16px;
-  background: var(--white);
+  background: var(--mint-pale);
   border-radius: 999px;
   font-size: 0.8rem;
   color: var(--mint-deep);
@@ -545,6 +597,53 @@ a {
 .merit p {
   font-size: 0.9rem;
   color: var(--text-sub);
+}
+
+/* ---------- 9-2. レッスンの様子 ---------- */
+.lesson {
+  display: grid;
+  gap: 20px;
+}
+
+.lesson__photo img,
+.class-photo img {
+  width: 100%;
+  border-radius: var(--radius-l);
+}
+
+.lesson__text {
+  padding: 24px 22px;
+  background: var(--white);
+  border-radius: var(--radius-l);
+}
+
+.lesson__catch {
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  color: var(--mint-deep);
+}
+
+.lesson__text p + p {
+  margin-top: 0.8em;
+}
+
+.lesson__text p {
+  font-size: 0.95rem;
+}
+
+/* 「※写真はイメージです」の小さな注記 */
+.lesson__text .photo-note,
+.photo-note {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  text-align: right;
+}
+
+/* クラス紹介の写真 */
+.class-photo {
+  max-width: 480px;         /* 元画像の幅（498px）より大きく引き伸ばすとぼやけるため */
+  margin: 0 auto 28px;
 }
 
 /* ---------- 10. 年齢別クラス ---------- */
@@ -1004,11 +1103,61 @@ a {
   }
 
   .hero {
-    padding: 88px 0 104px;
+    padding: 72px 0 96px;
+  }
+
+  /* ファーストビューの中だけ、写真を並べるため横幅を広げる */
+  .hero__inner {
+    max-width: 1040px;
+  }
+
+  /* PC：パネルをやめて、左に文章・右に写真の横並び */
+  .hero__layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    background: none;
+    overflow: visible;
+  }
+
+  .hero__photo {
+    order: 0;               /* スマホでの並び替えを解除 */
+  }
+
+  .hero__photo img {
+    aspect-ratio: auto;
+    height: 440px;
+    border-radius: 48% 52% 44% 56% / 52% 46% 54% 48%;  /* 少しいびつな丸で、やわらかい印象に */
+    border: 8px solid var(--white);
+  }
+
+  .hero__photo::after {
+    display: none;          /* PCではグラデーション不要 */
+  }
+
+  .hero__content {
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .hero__label {
+    background: var(--white);
+  }
+
+  /* PCの音符は、写真にも文章にもかからない左上・中央上・左下へ */
+  .float-note--1 { top: 32px; left: 4%; }
+  .float-note--2 { top: 24px; left: 52%; right: auto; }
+  .float-note--3 { bottom: 40px; left: 3%; }
+
+  .lesson {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 32px;
   }
 
   .hero__title {
-    font-size: 4rem;
+    font-size: 3.4rem;
   }
 
   .hero__catch {
