@@ -175,7 +175,9 @@ figure {
 
 .section__title {
   position: relative;
-  margin-bottom: 28px;
+  width: fit-content;       /* 見出しの幅を文字の長さぶんにする（音符の位置の基準にするため） */
+  max-width: 100%;
+  margin: 0 auto 28px;      /* 幅が縮んでも中央に置く */
   padding-bottom: 22px;
   font-size: 1.5rem;
   text-align: center;
@@ -227,7 +229,7 @@ figure {
 .hero {
   position: relative;
   overflow: hidden;         /* はみ出した装飾の丸を切り取る */
-  padding: 48px 0 64px;      /* 上下の黄色い部分に音符を置くため、少し広めに */
+  padding: 56px 0 64px;      /* 上下の黄色い部分に音符を置くため、少し広めに */
   background: var(--yellow);
   text-align: center;
 }
@@ -271,21 +273,29 @@ figure {
   opacity: 0.8;
 }
 
-/* ---------- 装飾の音符（ページ全体で5個まで） ----------
-   ファーストビューに3個、「育つ力」「よくあるご質問」の見出し横に1個ずつ。
+/* ---------- 装飾の音符（画像・ページ全体で12個） ----------
+   ファーストビューに6個、セクション見出しに1個ずつ6個。
+   大きさ・傾き・濃さ・揺れはじめのタイミングは、1個ずつ下の変数で決める。
    6秒かけて上下に6pxだけゆっくり往復する。
    ページ内でくり返し続ける動きはこれ1種類だけにしている */
-.float-note {
-  --rot: 0deg;              /* 音符ごとの傾き。下で個別に上書きする */
+.deco-note {
+  --size: 40px;             /* 表示する幅 */
+  --rot: 0deg;              /* 傾き */
+  --op: 0.65;               /* 不透明度（0.55〜0.75） */
+  --delay: 0s;              /* 揺れはじめのタイミングのずれ */
   position: absolute;
-  font-size: 2rem;
-  line-height: 1;
-  color: var(--mint-deep);
-  opacity: 0.45;            /* 半透明にして主張しすぎないように */
-  pointer-events: none;     /* クリックなどの邪魔をしない */
+  z-index: 0;
+  width: var(--size);
+  max-width: none;          /* 画像の基本設定（max-width: 100%）で縮まないように */
+  height: auto;
+  opacity: var(--op);
+  pointer-events: none;     /* クリックやタップの邪魔をしない */
+  user-select: none;        /* 文字を選択するときに一緒に選ばれないように */
   transform: rotate(var(--rot));
-  /* 3秒で上へ → alternate（行って戻る）で3秒かけて下へ ＝ 1往復6秒 */
-  animation: note-float 3s ease-in-out infinite alternate;
+  /* 3秒で上へ → alternate（行って戻る）で3秒かけて下へ ＝ 1往復6秒。
+     マイナスの animation-delay は「途中から始める」指定。
+     1個ずつ0.5秒ずらすので、12個が同じタイミングで揺れない */
+  animation: note-float 3s ease-in-out var(--delay) infinite alternate;
 }
 
 @keyframes note-float {
@@ -293,14 +303,23 @@ figure {
   to   { transform: translateY(-6px) rotate(var(--rot)); }
 }
 
-/* ファーストビューの3個。文字にかからない位置に置く */
-.float-note--1 { --rot: -12deg; top: 8px; left: 8%; }
-.float-note--2 { --rot: 10deg; top: 6px; right: 14%; font-size: 2.1rem; animation-delay: -1s; }
-.float-note--3 { bottom: 16px; left: 10%; font-size: 1.6rem; color: var(--white); opacity: 0.8; animation-delay: -2s; }
+/* 1〜6：ファーストビュー（スマホの位置。PCは下の @media で上書き）
+   1・2 は白いパネルの上の黄色い帯、5・6 は下の黄色い帯、
+   3・4 はバッジの左右（.hero__price-wrap が基準） */
+.dn-1 { --size: 30px; --rot: -10deg; --op: 0.7;  --delay: 0s;    top: 6px;     left: 7%; }
+.dn-2 { --size: 44px; --rot: 8deg;   --op: 0.6;  --delay: -0.5s; top: 4px;     right: 12%; }
+.dn-3 { --size: 56px; --rot: -6deg;  --op: 0.6;  --delay: -1s;   top: 12px;    left: -74px; }
+.dn-4 { --size: 36px; --rot: 12deg;  --op: 0.7;  --delay: -1.5s; top: -4px;    right: -64px; }
+.dn-5 { --size: 28px; --rot: 6deg;   --op: 0.75; --delay: -2s;   bottom: 20px; left: 9%; }
+.dn-6 { --size: 40px; --rot: -12deg; --op: 0.55; --delay: -2.5s; bottom: 16px; right: 10%; }
 
-/* 見出し横の2個。見出しは中央寄せなので、中央から右にずらした位置に置く */
-.float-note--power { --rot: 8deg;  top: 60px; left: calc(50% + 118px); font-size: 1.6rem; }
-.float-note--faq   { --rot: -8deg; top: 60px; left: calc(50% + 104px); font-size: 1.6rem; animation-delay: -1.5s; }
+/* 7〜12：セクション見出しの中。見出しの文字の上の空いた場所に、左右交互に置く */
+.dn-7  { --size: 40px; --rot: 10deg;  --op: 0.7;  --delay: -3s;   top: -46px; right: -28px; }
+.dn-8  { --size: 32px; --rot: -8deg;  --op: 0.6;  --delay: -3.5s; top: -50px; left: -28px; }
+.dn-9  { --size: 44px; --rot: -4deg;  --op: 0.55; --delay: -4s;   top: -50px; right: -30px; }
+.dn-10 { --size: 36px; --rot: 6deg;   --op: 0.65; --delay: -4.5s; top: -54px; left: -26px; }
+.dn-11 { --size: 34px; --rot: -11deg; --op: 0.7;  --delay: -5s;   top: -42px; right: -26px; }
+.dn-12 { --size: 30px; --rot: 4deg;   --op: 0.75; --delay: -5.5s; top: -48px; left: -24px; }
 
 .hero__inner {
   position: relative;       /* 装飾より手前に表示する */
@@ -395,6 +414,13 @@ figure {
   font-weight: bold;
 }
 
+/* バッジと左右の音符をまとめる枠。音符はこの枠を基準に置く */
+.hero__price-wrap {
+  position: relative;
+  width: 150px;
+  margin: 0 auto 28px;
+}
+
 /* 「体験500円」の丸いバッジ。-3度傾けて、貼ったステッカーのように */
 .hero__price {
   display: flex;
@@ -403,7 +429,6 @@ figure {
   justify-content: center;
   width: 150px;
   height: 150px;
-  margin: 0 auto 28px;
   background: var(--white);
   border: 4px dashed var(--yellow-deep);
   border-radius: 50%;
@@ -1206,9 +1231,13 @@ figure {
   }
 
   /* PCの音符は、写真にも文章にもかからない左上・中央上・左下へ */
-  .float-note--1 { top: 32px; left: 4%; }
-  .float-note--2 { top: 24px; left: 52%; right: auto; }
-  .float-note--3 { bottom: 40px; left: 3%; }
+  /* PCのファーストビューの音符。写真にも文章にもかからない位置へ */
+  .dn-1 { top: 28px; left: 4%; }
+  .dn-2 { top: 18px; left: 49%; right: auto; }
+  .dn-3 { left: -96px; }
+  .dn-4 { right: -86px; }
+  .dn-5 { bottom: 44px; left: 5%; }
+  .dn-6 { bottom: 30px; right: 30%; }
 
   .voice-list {
     grid-template-columns: repeat(3, 1fr);  /* PCでは3枚を横並び */
@@ -1232,9 +1261,6 @@ figure {
   .dot--1 { width: 360px; height: 360px; top: -120px; right: -80px; }
   .dot--2 { width: 240px; height: 240px; }
 
-  /* PCでは見出しが1行になり横に長くなるので、音符を見出しの真横へ */
-  .float-note--power { top: 98px; left: calc(50% + 236px); }
-  .float-note--faq   { top: 98px; left: calc(50% + 132px); }
 
   .worry-list {
     grid-template-columns: 1fr 1fr;
