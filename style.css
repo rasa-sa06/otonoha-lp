@@ -599,6 +599,66 @@ figure {
   color: var(--text-sub);
 }
 
+/* ---------- 9-1. 参加したママの声 ---------- */
+.voice-list {
+  display: grid;
+  gap: 16px;
+}
+
+.voice {
+  padding: 28px 22px 24px;
+  background: var(--white);
+  border-radius: var(--radius-l);
+}
+
+/* 見出しの前の大きな「“」。声（ことば）であることを伝える飾り */
+.voice__title::before {
+  content: "\201C";
+  display: block;
+  height: 0.6em;
+  margin-bottom: 6px;
+  font-family: Georgia, serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--mint);
+}
+
+.voice__title {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  color: var(--mint-deep);
+}
+
+/* 属性（月齢・性別・年代・在住地）。小さめの文字で、点線の区切りの上に */
+.voice__profile {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px dotted var(--mint);
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--text-sub);
+}
+
+/* 「（30代前半）」は途中で折り返さないよう、ひとかたまりにする */
+.voice__age {
+  display: inline-block;
+}
+
+/* 在住地は次の行に、小さなラベルとして表示 */
+.voice__area {
+  display: table;           /* 1行を占めつつ、幅は文字の長さぶんだけになる */
+  margin-top: 6px;
+  padding: 0 10px;
+  background: var(--yellow-pale);
+  border-radius: 999px;
+  font-weight: normal;
+}
+
+.voice__body {
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
 /* ---------- 9-2. レッスンの様子 ---------- */
 .lesson {
   display: grid;
@@ -1150,6 +1210,11 @@ figure {
   .float-note--2 { top: 24px; left: 52%; right: auto; }
   .float-note--3 { bottom: 40px; left: 3%; }
 
+  .voice-list {
+    grid-template-columns: repeat(3, 1fr);  /* PCでは3枚を横並び */
+    gap: 20px;
+  }
+
   .lesson {
     grid-template-columns: 1.1fr 1fr;
     align-items: center;
@@ -1277,13 +1342,15 @@ figure {
    「濃い影を付けた透明な層（::after）」を重ねておき、その opacity だけを変える */
 .power-card,
 .merit,
-.class-card {
+.class-card,
+.voice {
   position: relative;
 }
 
 .power-card::after,
 .merit::after,
-.class-card::after {
+.class-card::after,
+.voice::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1296,25 +1363,29 @@ figure {
 @media (hover: hover) and (min-width: 768px) {
   .power-card,
   .merit,
-  .class-card {
+  .class-card,
+  .voice {
     transition: transform 0.2s ease-out;
   }
 
   .power-card::after,
   .merit::after,
-  .class-card::after {
+  .class-card::after,
+  .voice::after {
     transition: opacity 0.2s ease-out;
   }
 
   .power-card:hover,
   .merit:hover,
-  .class-card:hover {
+  .class-card:hover,
+  .voice:hover {
     transform: translateY(-2px);
   }
 
   .power-card:hover::after,
   .merit:hover::after,
-  .class-card:hover::after {
+  .class-card:hover::after,
+  .voice:hover::after {
     opacity: 1;
   }
 }
@@ -1345,7 +1416,8 @@ figure {
   .fixed-cta:active,
   .power-card:hover,
   .merit:hover,
-  .class-card:hover {
+  .class-card:hover,
+  .voice:hover {
     transform: none;
   }
 }
