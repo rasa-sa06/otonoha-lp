@@ -305,31 +305,56 @@ figure {
 
 /* 1〜6：ファーストビュー（スマホの位置。PCは下の @media で上書き）
    1・3・2 は白いパネルの上の黄色い帯（左・中央・右）、5・6 は下の黄色い帯（左・右）。
-   揺れはじめ（--delay）は、ページの上から順に約0.33秒ずつずらす。
-   1往復が6秒なので、18個すべてが違うタイミングになる */
+   揺れはじめ（--delay）は、ページの上から順に約0.14秒ずつずらす。
+   1往復が6秒なので、43個すべてが違うタイミングになる */
 .dn-1 { --size: 30px; --rot: -10deg; --op: 0.7;  --delay: 0s;     top: 6px;     left: 7%; }
-.dn-3 { --size: 40px; --rot: -6deg;  --op: 0.6;  --delay: -0.33s; top: 6px;     left: calc(50% - 20px); }
-.dn-2 { --size: 30px; --rot: 8deg;   --op: 0.6;  --delay: -0.67s; top: 6px;     right: 12%; }
-.dn-5 { --size: 36px; --rot: 6deg;   --op: 0.7;  --delay: -1s;    bottom: 16px; left: 9%; }
-.dn-6 { --size: 30px; --rot: -12deg; --op: 0.55; --delay: -1.33s; bottom: 15px; right: 10%; }
+.dn-3 { --size: 40px; --rot: -6deg;  --op: 0.6;  --delay: -0.14s; top: 6px;     left: calc(50% - 20px); }
+.dn-2 { --size: 30px; --rot: 8deg;   --op: 0.6;  --delay: -0.28s; top: 6px;     right: 12%; }
+.dn-5 { --size: 36px; --rot: 6deg;   --op: 0.7;  --delay: -0.42s;    bottom: 16px; left: 9%; }
+.dn-6 { --size: 30px; --rot: -12deg; --op: 0.55; --delay: -0.56s; bottom: 15px; right: 10%; }
 
-/* 7〜19：ファーストビューより下。大きさは24〜44pxと少し小さめ。
-   ファーストビューの黄色い帯と同じように、各セクションの上下の余白（文字のない帯）に、
-   左右の位置をばらして置く。下の余白は、次のセクションの波形の飾りが
-   下端14pxに重なるので、それより上に置く */
-.dn-7  { --size: 34px; --rot: 8deg;   --op: 0.65; --delay: -1.67s; bottom: 18px; right: 12%; }  /* お悩み・下の余白・右 */
-.dn-8  { --size: 28px; --rot: -10deg; --op: 0.6;  --delay: -2s;    top: 16px;    left: 9%; }    /* 育つ力・上の余白・左 */
-.dn-9  { --size: 26px; --rot: 10deg;  --op: 0.6;  --delay: -2.33s; bottom: 20px; left: 22%; }   /* コラム・下の余白・左寄り */
-.dn-10 { --size: 24px; --rot: -6deg;  --op: 0.7;  --delay: -2.67s; top: 20px;    right: 20%; }  /* ママのうれしいこと・上の余白・右寄り */
-.dn-11 { --size: 28px; --rot: -12deg; --op: 0.55; --delay: -3s;    bottom: 18px; left: 7%; }    /* ママの声・下の余白・左 */
-.dn-12 { --size: 30px; --rot: 6deg;   --op: 0.6;  --delay: -3.33s; top: 14px;    right: 8%; }   /* レッスンの様子・上の余白・右 */
-.dn-13 { --size: 40px; --rot: -8deg;  --op: 0.5;  --delay: -3.67s; top: 12px;    right: 28%; }  /* クラス・上の余白・右寄り */
-.dn-14 { --size: 26px; --rot: 12deg;  --op: 0.65; --delay: -4s;    top: 18px;    left: 14%; }   /* 当日の流れ・上の余白・左 */
-.dn-15 { --size: 36px; --rot: -4deg;  --op: 0.55; --delay: -4.33s; bottom: 18px; right: 16%; }  /* 先生・下の余白・右寄り */
-.dn-16 { --size: 28px; --rot: 9deg;   --op: 0.7;  --delay: -4.67s; top: 16px;    left: 28%; }   /* FAQ・上の余白・左寄り（本文には置かない） */
-.dn-17 { --size: 30px; --rot: -11deg; --op: 0.6;  --delay: -5s;    top: 14px;    right: 10%; }  /* 申込・上の余白・右（フォームから離す） */
-.dn-18 { --size: 24px; --rot: 7deg;   --op: 0.7;  --delay: -5.33s; top: 22px;    left: 7%; }    /* フッター・左上 */
-.dn-19 { --size: 44px; --rot: -5deg;  --op: 0.5;  --delay: -5.67s; bottom: 14px; right: 6%; }   /* フッター・右下 */
+/* 7〜44：ファーストビューより下。各セクションに3個ずつ（フッターは2個）。
+   ファーストビューの黄色い帯と同じように、セクションの上下の余白（文字のない帯）に、
+   左右の位置をばらして置く。下の余白は高さが限られるので小さめ（24〜28px）。
+   下の余白は、次のセクションの波形の飾りが下端14pxに重なるので、それより上に置く */
+.dn-7  { --size: 34px; --rot: -8deg; --op: 0.6; --delay: -0.70s; top: 14px; left: 8%; }  /* お悩み・上の余白 */
+.dn-8  { --size: 30px; --rot: 10deg; --op: 0.65; --delay: -0.84s; top: 18px; right: 22%; }  /* お悩み・上の余白 */
+.dn-9  { --size: 26px; --rot: -6deg; --op: 0.55; --delay: -0.98s; bottom: 18px; left: 46%; }  /* お悩み・下の余白 */
+.dn-10 { --size: 28px; --rot: -10deg; --op: 0.6; --delay: -1.12s; top: 14px; left: 9%; }  /* 育つ力・上の余白 */
+.dn-11 { --size: 38px; --rot: 6deg; --op: 0.55; --delay: -1.26s; top: 18px; right: 12%; }  /* 育つ力・上の余白 */
+.dn-12 { --size: 24px; --rot: 12deg; --op: 0.7; --delay: -1.40s; bottom: 18px; right: 30%; }  /* 育つ力・下の余白 */
+.dn-13 { --size: 40px; --rot: 7deg; --op: 0.5; --delay: -1.53s; top: 14px; left: 16%; }  /* コラム・上の余白 */
+.dn-14 { --size: 28px; --rot: -12deg; --op: 0.65; --delay: -1.67s; top: 18px; right: 9%; }  /* コラム・上の余白 */
+.dn-15 { --size: 26px; --rot: 9deg; --op: 0.6; --delay: -1.81s; bottom: 18px; left: 24%; }  /* コラム・下の余白 */
+.dn-16 { --size: 30px; --rot: -5deg; --op: 0.65; --delay: -1.95s; top: 14px; left: 27%; }  /* ママのうれしいこと・上の余白 */
+.dn-17 { --size: 24px; --rot: -6deg; --op: 0.7; --delay: -2.09s; top: 18px; right: 20%; }  /* ママのうれしいこと・上の余白 */
+.dn-18 { --size: 28px; --rot: 8deg; --op: 0.55; --delay: -2.23s; bottom: 18px; right: 10%; }  /* ママのうれしいこと・下の余白 */
+.dn-19 { --size: 36px; --rot: 11deg; --op: 0.55; --delay: -2.37s; top: 14px; left: 7%; }  /* ママの声・上の余白 */
+.dn-20 { --size: 28px; --rot: -9deg; --op: 0.6; --delay: -2.51s; top: 18px; right: 30%; }  /* ママの声・上の余白 */
+.dn-21 { --size: 28px; --rot: -12deg; --op: 0.55; --delay: -2.65s; bottom: 18px; left: 7%; }  /* ママの声・下の余白 */
+.dn-22 { --size: 32px; --rot: -7deg; --op: 0.6; --delay: -2.79s; top: 14px; left: 20%; }  /* レッスンの様子・上の余白 */
+.dn-23 { --size: 30px; --rot: 6deg; --op: 0.6; --delay: -2.93s; top: 18px; right: 8%; }  /* レッスンの様子・上の余白 */
+.dn-24 { --size: 26px; --rot: 10deg; --op: 0.65; --delay: -3.07s; bottom: 18px; right: 42%; }  /* レッスンの様子・下の余白 */
+.dn-25 { --size: 26px; --rot: 9deg; --op: 0.7; --delay: -3.21s; top: 14px; left: 6%; }  /* 年齢別のクラス・上の余白 */
+.dn-26 { --size: 40px; --rot: -8deg; --op: 0.5; --delay: -3.35s; top: 18px; right: 28%; }  /* 年齢別のクラス・上の余白 */
+.dn-27 { --size: 24px; --rot: -5deg; --op: 0.65; --delay: -3.49s; bottom: 18px; left: 14%; }  /* 年齢別のクラス・下の余白 */
+.dn-28 { --size: 26px; --rot: 12deg; --op: 0.65; --delay: -3.63s; top: 14px; left: 14%; }  /* 当日の流れ・上の余白 */
+.dn-29 { --size: 36px; --rot: -10deg; --op: 0.55; --delay: -3.77s; top: 18px; right: 10%; }  /* 当日の流れ・上の余白 */
+.dn-30 { --size: 24px; --rot: 7deg; --op: 0.6; --delay: -3.91s; bottom: 16px; right: 22%; }  /* 当日の流れ・下の余白 */
+.dn-31 { --size: 30px; --rot: -11deg; --op: 0.6; --delay: -4.05s; top: 14px; left: 10%; }  /* 先生・上の余白 */
+.dn-32 { --size: 26px; --rot: 5deg; --op: 0.7; --delay: -4.19s; top: 18px; right: 26%; }  /* 先生・上の余白 */
+.dn-33 { --size: 28px; --rot: -4deg; --op: 0.55; --delay: -4.33s; bottom: 18px; right: 16%; }  /* 先生・下の余白 */
+.dn-34 { --size: 28px; --rot: 8deg; --op: 0.65; --delay: -4.47s; top: 14px; left: 24%; }  /* 料金（表から離した上の余白）・上の余白 */
+.dn-35 { --size: 34px; --rot: -7deg; --op: 0.6; --delay: -4.60s; top: 18px; right: 7%; }  /* 料金（表から離した上の余白）・上の余白 */
+.dn-36 { --size: 24px; --rot: 11deg; --op: 0.7; --delay: -4.74s; top: 10px; left: 5%; }  /* 料金（表から離した上の余白）・上の余白 */
+.dn-37 { --size: 28px; --rot: 9deg; --op: 0.7; --delay: -4.88s; top: 14px; left: 28%; }  /* FAQ（本文には置かない）・上の余白 */
+.dn-38 { --size: 32px; --rot: -10deg; --op: 0.6; --delay: -5.02s; top: 18px; right: 9%; }  /* FAQ（本文には置かない）・上の余白 */
+.dn-39 { --size: 24px; --rot: -4deg; --op: 0.65; --delay: -5.16s; top: 10px; left: 6%; }  /* FAQ（本文には置かない）・上の余白 */
+.dn-40 { --size: 32px; --rot: -9deg; --op: 0.6; --delay: -5.30s; top: 14px; left: 8%; }  /* 申込（フォームから離した上の余白）・上の余白 */
+.dn-41 { --size: 30px; --rot: -11deg; --op: 0.6; --delay: -5.44s; top: 18px; right: 10%; }  /* 申込（フォームから離した上の余白）・上の余白 */
+.dn-42 { --size: 24px; --rot: 7deg; --op: 0.7; --delay: -5.58s; top: 10px; right: 34%; }  /* 申込（フォームから離した上の余白）・上の余白 */
+.dn-43 { --size: 24px; --rot: 7deg; --op: 0.7; --delay: -5.72s; top: 22px; left: 7%; }  /* フッター */
+.dn-44 { --size: 44px; --rot: -5deg; --op: 0.5; --delay: -5.86s; bottom: 14px; right: 6%; }  /* フッター */
 
 .hero__inner {
   position: relative;       /* 装飾より手前に表示する */
