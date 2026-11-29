@@ -273,18 +273,17 @@ figure {
   opacity: 0.8;
 }
 
-/* ---------- 装飾の音符（画像・ページ全体で12個） ----------
-   ファーストビューに6個、セクション見出しに1個ずつ6個。
-   大きさ・傾き・濃さ・揺れはじめのタイミングは、1個ずつ下の変数で決める。
-   6秒かけて上下に6pxだけゆっくり往復する。
-   ページ内でくり返し続ける動きはこれ1種類だけにしている */
+/* ---------- 背景の音符（画像・ページ全体で18個） ----------
+   音符は各セクションの「背景の層」（.section__bg、ファーストビューは .hero__deco）に置き、
+   文字・写真・カードより後ろに敷く。大きく（60〜120px）、薄く（不透明度0.18〜0.3）して、
+   セクションの左右の端や余白に置くことで、背景に溶け込ませる。
+   6秒かけて上下に6pxだけゆっくり往復する。ページ内でくり返し続ける動きはこれだけ */
 .deco-note {
-  --size: 40px;             /* 表示する幅 */
+  --size: 80px;             /* 表示する幅 */
   --rot: 0deg;              /* 傾き */
-  --op: 0.65;               /* 不透明度（0.55〜0.75） */
+  --op: 0.24;               /* 不透明度（0.18〜0.3） */
   --delay: 0s;              /* 揺れはじめのタイミングのずれ */
   position: absolute;
-  z-index: 0;
   width: var(--size);
   max-width: none;          /* 画像の基本設定（max-width: 100%）で縮まないように */
   height: auto;
@@ -294,7 +293,7 @@ figure {
   transform: rotate(var(--rot));
   /* 3秒で上へ → alternate（行って戻る）で3秒かけて下へ ＝ 1往復6秒。
      マイナスの animation-delay は「途中から始める」指定。
-     1個ずつ0.5秒ずらすので、12個が同じタイミングで揺れない */
+     1個ずつ約0.33秒ずらすので、18個すべて違うタイミングで揺れる */
   animation: note-float 3s ease-in-out var(--delay) infinite alternate;
 }
 
@@ -303,56 +302,44 @@ figure {
   to   { transform: translateY(-6px) rotate(var(--rot)); }
 }
 
-/* 1〜6：ファーストビュー（スマホの位置。PCは下の @media で上書き）
-   1・3・2 は白いパネルの上の黄色い帯（左・中央・右）、5・6 は下の黄色い帯（左・右）。
-   揺れはじめ（--delay）は、ページの上から順に約0.33秒ずつずらす。
-   1往復が6秒なので、18個すべてが違うタイミングになる */
-.dn-1 { --size: 30px; --rot: -10deg; --op: 0.7;  --delay: 0s;     top: 6px;     left: 7%; }
-.dn-3 { --size: 40px; --rot: -6deg;  --op: 0.6;  --delay: -0.33s; top: 6px;     left: calc(50% - 20px); }
-.dn-2 { --size: 30px; --rot: 8deg;   --op: 0.6;  --delay: -0.67s; top: 6px;     right: 12%; }
-.dn-5 { --size: 36px; --rot: 6deg;   --op: 0.7;  --delay: -1s;    bottom: 16px; left: 9%; }
-.dn-6 { --size: 30px; --rot: -12deg; --op: 0.55; --delay: -1.33s; bottom: 15px; right: 10%; }
-
-/* 7〜19：ファーストビューより下。大きさは24〜44pxと少し小さめ */
-
-/* 見出しの横に置く共通の位置。
-   見出しは文字の幅ぴったり（width: fit-content）なので、その外側に 8px 離して置く。
-   上下は、見出しの文字（下の波線ぶん 22px を除く）の真ん中あたり */
-.side-r,
-.side-l {
-  top: calc(50% - 11px - var(--size) * 0.62);
-}
-.side-r { left: calc(100% + 8px); }
-.side-l { right: calc(100% + 8px); }
-
-/* 見出しが長くて横に置く場所が足りない狭い画面では、見出しの斜め上の角に置く */
-@media (max-width: 400px) {
-  .side-tight {
-    top: calc(var(--size) * -1.3 - 2px);
-  }
-  .side-tight.side-r { left: calc(100% - 14px); }
-  .side-tight.side-l { right: calc(100% - 14px); }
+/* セクションの背景の層。セクションいっぱいに広げ、はみ出した音符は切り取る
+   （端から少しはみ出させて置いても、横スクロールが出ないように） */
+.section__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
 }
 
-/* 「参加したママの声」のカードの右上の隅 */
-.card-corner {
-  top: 14px;
-  right: 16px;
+/* 中身は背景の層より手前に出す（z-index は重なり順。大きいほど手前） */
+.section > .container,
+.footer > .container {
+  position: relative;
+  z-index: 1;
 }
 
-.dn-7  { --size: 34px; --rot: 8deg;   --op: 0.65; --delay: -1.67s; }  /* 育つ力の見出し・右 */
-.dn-8  { --size: 28px; --rot: -10deg; --op: 0.6;  --delay: -2s; }     /* ママのうれしいことの見出し・左 */
-.dn-9  { --size: 26px; --rot: 10deg;  --op: 0.6;  --delay: -2.33s; }  /* 声のカード1 */
-.dn-10 { --size: 24px; --rot: -6deg;  --op: 0.7;  --delay: -2.67s; }  /* 声のカード2 */
-.dn-11 { --size: 28px; --rot: -12deg; --op: 0.55; --delay: -3s; }     /* 声のカード3 */
-.dn-12 { --size: 30px; --rot: 6deg;   --op: 0.6;  --delay: -3.33s; }  /* レッスンの様子の見出し・左 */
-.dn-13 { --size: 40px; --rot: -8deg;  --op: 0.5;  --delay: -3.67s; }  /* 年齢別のクラスの見出し・右 */
-.dn-14 { --size: 26px; --rot: 12deg;  --op: 0.65; --delay: -4s; }     /* 当日の流れの見出し・左 */
-.dn-15 { --size: 36px; --rot: -4deg;  --op: 0.55; --delay: -4.33s; }  /* 先生の紹介の見出し・右 */
-.dn-16 { --size: 28px; --rot: 9deg;   --op: 0.7;  --delay: -4.67s; }  /* よくあるご質問の見出し・左 */
-.dn-17 { --size: 30px; --rot: -11deg; --op: 0.6;  --delay: -5s; }     /* 申込の見出し・左 */
-.dn-18 { --size: 24px; --rot: 7deg;   --op: 0.7;  --delay: -5.33s; }  /* 申込の見出し・右 */
-.dn-19 { --size: 44px; --rot: -5deg;  --op: 0.5;  --delay: -5.67s; top: -24px; right: 10%; }  /* フッターの上端・右 */
+/* 1・2・4・5：ファーストビューの四隅（白いパネルの後ろ。パネルの外の黄色い部分に見える） */
+.bn-1  { --size: 100px; --rot: -10deg; --op: 0.26; --delay: 0s;     top: -30px;    left: -28px; }
+.bn-2  { --size: 90px;  --rot: 8deg;   --op: 0.22; --delay: -0.33s; top: -18px;    right: -22px; }
+.bn-4  { --size: 70px;  --rot: 6deg;   --op: 0.28; --delay: -1s;    bottom: -14px; left: 14%; }
+.bn-5  { --size: 110px; --rot: -12deg; --op: 0.2;  --delay: -1.33s; bottom: -36px; right: -30px; }
+
+/* 6〜18：ファーストビューより下。各セクションの左右の端（上の角か下の角）に、左右交互に置く */
+.bn-6  { --size: 72px;  --rot: 10deg;  --op: 0.26; --delay: -1.67s; top: 18px;     right: -16px; }  /* お悩み・右上 */
+.bn-7  { --size: 96px;  --rot: -8deg;  --op: 0.2;  --delay: -2s;    top: 10px;     left: -30px; }   /* 育つ力・左上 */
+.bn-8  { --size: 64px;  --rot: 12deg;  --op: 0.28; --delay: -2.33s; bottom: 20px;  right: -10px; }  /* コラム・右下 */
+.bn-9  { --size: 84px;  --rot: -4deg;  --op: 0.22; --delay: -2.67s; top: 16px;     left: -24px; }   /* ママのうれしいこと・左上 */
+.bn-10 { --size: 60px;  --rot: 7deg;   --op: 0.3;  --delay: -3s;    top: 18px;     left: -12px; }   /* ママの声・左上 */
+.bn-11 { --size: 100px; --rot: -11deg; --op: 0.18; --delay: -3.33s; bottom: -100px; right: -30px; }  /* ママの声・右下（注記の文字の後ろに入らないよう下へ） */
+.bn-12 { --size: 76px;  --rot: 9deg;   --op: 0.26; --delay: -3.67s; top: 16px;     right: -16px; }  /* レッスンの様子・右上 */
+.bn-13 { --size: 120px; --rot: -6deg;  --op: 0.18; --delay: -4s;    top: -50px;    right: -40px; }  /* クラス・右上（リード文の後ろに入らないよう上へ） */
+.bn-14 { --size: 68px;  --rot: 5deg;   --op: 0.28; --delay: -4.33s; top: 20px;     left: -14px; }   /* 当日の流れ・左上 */
+.bn-15 { --size: 88px;  --rot: -9deg;  --op: 0.22; --delay: -4.67s; top: 12px;     right: -24px; }  /* 先生・右上 */
+.bn-3  { --size: 80px;  --rot: -6deg;  --op: 0.2;  --delay: -0.67s; bottom: 16px;  left: -20px; }   /* 先生・左下 */
+.bn-16 { --size: 62px;  --rot: 11deg;  --op: 0.3;  --delay: -5s;    top: 20px;     left: -10px; }   /* FAQ・左上（本文の中には置かない） */
+.bn-17 { --size: 80px;  --rot: -5deg;  --op: 0.24; --delay: -5.33s; top: 12px;     right: -22px; }  /* 申込・右上（フォームから離す） */
+.bn-18 { --size: 90px;  --rot: 6deg;   --op: 0.22; --delay: -5.67s; bottom: -20px; left: -16px; }   /* フッター・左下 */
 
 .hero__inner {
   position: relative;       /* 装飾より手前に表示する */
@@ -1318,14 +1305,6 @@ figure {
   .hero__label {
     background: var(--white);
   }
-
-  /* PCの音符は、写真にも文章にもかからない左上・中央上・左下へ */
-  /* PCのファーストビューの音符。写真にも文章にもかからない位置へ */
-  .dn-1 { top: 28px; left: 4%; }
-  .dn-2 { top: 18px; right: 22%; }
-  .dn-3 { top: 18px; left: 49%; }
-  .dn-5 { bottom: 28px; left: 5%; }
-  .dn-6 { bottom: 30px; right: 30%; }
 
   .voice-list {
     grid-template-columns: repeat(3, 1fr);  /* PCでは3枚を横並び */
